@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#6b8e23,#800020,#f4c2c2);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.screen {
+  display:none;
+  height:100vh;
+  align-items:center;
+  justify-content:center;
+}
+
+.active { display:flex; }
+
+.envelope {
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.3);
+  cursor:pointer;
+}
+
+.card {
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.3);
+  max-width:600px;
+  width:90%;
+}
+
+.button {
+  margin:12px 0;
+  padding:15px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f4c2c2,#fff);
+  cursor:pointer;
+}
+
+.section { display:none; }
+
+.back {
+  margin-top:20px;
+  padding:10px;
+  background:black;
+  color:white;
+  border:none;
+  border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<div id="welcome" class="screen active">
+  <div class="envelope" onclick="openInvite()">
+    ✉️ Tap to open invitation
+  </div>
+</div>
+
+<div id="main" class="screen">
+  <div class="card">
+    <div id="menu">
+      <h2>You're Invited 💍</h2>
+      <p>December 12th</p>
+      <div class="button" onclick="show('dress')">Dress Code</div>
+      <div class="button" onclick="show('food')">Food</div>
+      <div class="button" onclick="show('location')">Location</div>
+      <div class="button" onclick="show('bride')">Bride & Groom</div>
+    </div>
+
+    <div id="dress" class="section">
+      <h3>Dress Code</h3>
+      <p>Any colors</p>
+      <p>Bride & Groom: White & Black</p>
+      <button class="back" onclick="back()">Back</button>
+    </div>
+
+    <div id="food" class="section">
+      <h3>Food</h3>
+      <p>Khao Man Kai</p>
+      <p>Somtam</p>
+      <button class="back" onclick="back()">Back</button>
+    </div>
+
+    <div id="location" class="section">
+      <h3>Location</h3>
+      <p>Seacon Square</p>
+      <button class="back" onclick="back()">Back</button>
+    </div>
+
+    <div id="bride" class="section">
+      <h3>Bride & Groom</h3>
+      <p>Thidarat Marungrueng</p>
+      <p>Kevin Beliaud</p>
+      <button class="back" onclick="back()">Back</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openInvite(){
+  document.getElementById('welcome').classList.remove('active');
+  document.getElementById('main').classList.add('active');
+}
+
+function show(id){
+  document.getElementById('menu').style.display='none';
+  document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+  document.getElementById(id).style.display='block';
+}
+
+function back(){
+  document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+  document.getElementById('menu').style.display='block';
+}
+</script>
+
+</body>
+</html>
